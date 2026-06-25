@@ -1,0 +1,9 @@
+# Normalize line endings: store everything as LF in the repo so the Linux
+# build hosts (Render) get consistent files regardless of the OS that committed.
+* text=auto eol=lf
+
+# Binary assets — never alter.
+*.png binary
+*.jpg binary
+*.svg text eol=lf
+*.ico binary
