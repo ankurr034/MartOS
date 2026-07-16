@@ -33,7 +33,7 @@ const subscriptionSchema = new Schema(
     // One subscription per tenant.
     tenant: { type: Schema.Types.ObjectId, ref: 'Tenant', required: true, unique: true },
 
-    plan: { type: String, enum: PLAN_VALUES, default: PLANS.BASIC },
+    plan: { type: String, enum: PLAN_VALUES, default: PLANS.PRO },
     status: {
       type: String,
       enum: SUBSCRIPTION_STATUS_VALUES,

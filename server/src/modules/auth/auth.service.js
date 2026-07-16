@@ -53,7 +53,7 @@ async function register(input, userAgent) {
     ownerName,
     email: email.toLowerCase(),
     phone,
-    plan: PLANS.BASIC,
+    plan: PLANS.PRO,
     subscriptionStatus: SUBSCRIPTION_STATUS.TRIALING,
     trialEndsAt: new Date(Date.now() + ms(TRIAL_DAYS)),
   });
@@ -72,9 +72,9 @@ async function register(input, userAgent) {
     // 3) Trial subscription (source of truth for billing)
     await Subscription.create({
       tenant: tenant._id,
-      plan: PLANS.BASIC,
+      plan: PLANS.PRO,
       status: SUBSCRIPTION_STATUS.TRIALING,
-      maxUsers: PLAN_LIMITS[PLANS.BASIC].maxUsers,
+      maxUsers: PLAN_LIMITS[PLANS.PRO].maxUsers,
       trialEndsAt: tenant.trialEndsAt,
       currentPeriodStart: new Date(),
       currentPeriodEnd: tenant.trialEndsAt,

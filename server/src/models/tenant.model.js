@@ -70,7 +70,7 @@ const tenantSchema = new Schema(
     settings: { type: settingsSchema, default: () => ({}) },
 
     // Cached subscription state for fast gating (source of truth: Subscription doc)
-    plan: { type: String, enum: PLAN_VALUES, default: PLANS.BASIC },
+    plan: { type: String, enum: PLAN_VALUES, default: PLANS.PRO },
     subscriptionStatus: {
       type: String,
       enum: SUBSCRIPTION_STATUS_VALUES,
